@@ -1,0 +1,25 @@
+---
+- name: Install Apache
+  ansible.builtin.apt:
+    name: "{{ apache_package }}"
+    state: present
+    update_cache: yes
+
+- name: Start and enable Apache
+  ansible.builtin.service:
+    name: "{{ apache_service }}"
+    state: started
+    enabled: yes
+
+- name: Deploy custom index page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ apache_index_file }}"
+    mode: '0644'
+  notify: Restart Apache
+
+- name: Copy sample file
+  ansible.builtin.copy:
+    src: sample.txt
+    dest: /var/www/html/sample.txt
+

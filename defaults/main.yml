@@ -1,0 +1,8 @@
+---
+# Default variables for apache role
+
+apache_package: apache2
+apache_service: apache2
+apache_port: 80
+apache_index_file: /var/www/html/index.html
+

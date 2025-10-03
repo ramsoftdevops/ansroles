@@ -1,0 +1,2 @@
+This is a sample file deployed by the Apache Ansible role.
+
